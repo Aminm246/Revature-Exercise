@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Registration</title>
+    <!-- Topic 2: Internal stylesheet -->
+    <style>
+        .note { font-style: italic; }
+/* Topic 13: CSS variables */
+:root {
+  --primary: #3b2a8f;
+  --accent: #12c79a;
+  --text: #1f2333;
+  --bg: #f7f7fb;
+  --border: #c9c9da;
+}
+
+/* Topic 4: universal and element selectors */
+* { box-sizing: border-box; }
+
+/* Topics 1 and 3: rules and common properties */
+body {
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1, legend { color: var(--primary); }
+h1 { text-align: center; }
+
+/* Topic 12: fluid controls */
+input, select, textarea { font: inherit; max-width: 100%; }
+
+/* Topic 6: box model (margin, border, padding) */
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: white;
+}
+
+legend { font-weight: 600; padding: 0 0.5rem; }
+
+/* Topic 14: Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.full { grid-column: 1 / -1; }
+
+/* Topic 11: Flexbox */
+.field { display: flex; flex-direction: column; }
+.options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.actions { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+
+/* Topic 8: child and descendant selectors */
+.field > p { margin: 0; }
+.field input:not([type="radio"]):not([type="checkbox"]),
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* Topic 8: attribute selectors */
+.field input[type="color"] { height: 2.75rem; }
+.field input[type="range"] { padding: 0; accent-color: var(--primary); }
+
+/* Topic 7: sibling selectors */
+.options input + label { margin-right: 1rem; }
+label ~ small { color: #666; }
+
+/* Topic 8: pseudo-classes and pseudo-element */
+.field :focus { outline: 3px solid var(--accent); }
+fieldset:nth-of-type(even) { background: #efedfb; }
+legend::after { content: " ▾"; color: var(--accent); }
+
+/* Topic 5: class selector */
+.btn {
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--primary);
+  border-radius: 999px;
+  background: white;
+  color: var(--primary);
+  cursor: pointer;
+}
+.btn:hover { opacity: 0.85; }
+
+/* Topics 5, 9 and 10: the ID selector beats .btn
+   because it has higher specificity (100 vs 10),
+   and color is overridden through the cascade */
+#submitBtn {
+  background: var(--primary);
+  color: white;
+}
+
+/* Topic 12: responsive design */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; }
+}
+
+/* Bolder design (placed last, so it wins by source order) */
+body { max-width: none; padding: 0 1rem 3rem; background: linear-gradient(160deg, #1e1b5e, #6a3fc4 55%, #12c79a) fixed; }
+h1 { color: white; font-size: 2.5rem; margin: 2rem 0 0; }
+.note { color: white; text-align: center; }
+.registration-form { max-width: 820px; margin: 2rem auto; padding: 2rem; background: white; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+fieldset, fieldset:nth-of-type(even) { background: #f5f3ff; border: none; border-top: 6px solid var(--primary); }
+fieldset:nth-of-type(even) { background: #ecfbf6; border-top-color: var(--accent); }
+legend { background: var(--primary); color: white; border-radius: 999px; padding: 0.3rem 1.2rem; }
+label, .field > p { font-weight: 600; }
+.options label { background: white; border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.9rem; }
+.options input:checked + label { background: var(--primary); color: white; }
+.actions { justify-content: center; }
+.btn { font-weight: 700; padding: 0.8rem 2rem; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.25); }
+@media (max-width: 600px) { .registration-form { padding: 1rem; } h1 { font-size: 1.8rem; } }
+
+    </style>
+</head>
+<body>
+
+    <h1 style="letter-spacing: 1px;">Employee Registration</h1>
+    <p class="note">Please complete the form to register a new employee.</p>
+
+    <form class="registration-form" action="#" method="post" enctype="multipart/form-data">
+
+        <fieldset>
+            <legend>Personal Information</legend>
+            <div class="form-grid">
+
+            <div class="field">
+<label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required>
+</div>
+
+            <div class="field">
+<label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required>
+</div>
+
+            <div class="field">
+<label for="dob">Date of Birth *</label>
+            <input type="date" id="dob" name="dob" required>
+</div>
+
+            <div class="field full">
+<p>Gender *</p>
+<div class="options">
+
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+
+            <input type="radio" id="other" name="gender" value="Other">
+            <label for="other">Other</label>
+</div>
+</div>
+            </div>
+
+        </fieldset>
+
+        
+
+        <fieldset>
+            <legend>Contact Information</legend>
+            <div class="form-grid">
+
+            <div class="field">
+<label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required>
+</div>
+
+            <div class="field">
+<label for="mobile">Mobile Number *</label>
+            <input type="tel" id="mobile" name="mobile"
+                   placeholder="10-digit number"
+                   pattern="[0-9]{10}" required>
+</div>
+
+            <div class="field full">
+<label for="address">Address</label>
+            <textarea id="address" name="address"
+                      rows="3" cols="40"></textarea>
+</div>
+
+            <div class="field">
+<label for="city">City</label>
+            <input type="text" id="city" name="city">
+</div>
+
+            <div class="field">
+<label for="postalCode">Postal Code</label>
+            <input type="text" id="postalCode" name="postalCode"
+                   placeholder="6-digit PIN"
+                   pattern="[0-9]{6}">
+</div>
+            </div>
+
+        </fieldset>
+
+        
+
+        <fieldset>
+            <legend>Employment Information</legend>
+            <div class="form-grid">
+
+            <div class="field">
+<label for="employeeId">Employee ID *</label>
+            <input type="text" id="employeeId" name="employeeId" required>
+</div>
+
+            <div class="field">
+<label for="department">Department *</label>
+            <select id="department" name="department" required>
+                <option value="">-- Select Department --</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Quality Assurance">Quality Assurance</option>
+                <option value="Human Resources">Human Resources</option>
+                <option value="Cloud Operations">Cloud Operations</option>
+                <option value="IT Support">IT Support</option>
+            </select>
+</div>
+
+            <div class="field">
+<label for="designation">Designation *</label>
+            <input type="text" id="designation" name="designation" required>
+</div>
+
+            <div class="field">
+<label for="joiningDate">Date of Joining *</label>
+            <input type="date" id="joiningDate" name="joiningDate" required>
+</div>
+
+            <div class="field">
+<label for="salary">Annual Salary (₹)</label>
+            <input type="number" id="salary" name="salary" min="0">
+</div>
+
+            <div class="field">
+<label for="employmentType">Employment Type *</label>
+            <select id="employmentType" name="employmentType" required>
+                <option value="">-- Select Type --</option>
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+            </select>
+</div>
+            </div>
+
+        </fieldset>
+
+        
+
+        <fieldset>
+            <legend>Additional Details</legend>
+            <div class="form-grid">
+
+            <div class="field">
+<label for="photo">Upload Employee Photo</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+            <small>Choose an image file.</small>
+</div>
+
+            <div class="field">
+<label for="idColour">Preferred ID Card Colour</label>
+            <input type="color" id="idColour" name="idColour" value="#0000ff">
+</div>
+
+            <div class="field">
+<label for="experience">Years of Experience: 2</label>
+            <input type="range" id="experience" name="experience"
+                   min="0" max="30" value="2">
+</div>
+
+            <div class="field full">
+<p>Skills</p>
+<div class="options">
+
+            <input type="checkbox" id="java" name="skills" value="Java">
+            <label for="java">Java</label>
+
+            <input type="checkbox" id="python" name="skills" value="Python">
+            <label for="python">Python</label>
+
+            <input type="checkbox" id="react" name="skills" value="React">
+            <label for="react">React</label>
+
+            <input type="checkbox" id="sql" name="skills" value="SQL">
+            <label for="sql">SQL</label>
+
+            <input type="checkbox" id="cloud" name="skills" value="Cloud">
+            <label for="cloud">Cloud</label>
+</div>
+</div>
+            </div>
+
+        </fieldset>
+
+        
+
+        <div class="confirm">
+            <input type="checkbox" id="confirmation" name="confirmation" required>
+            <label for="confirmation">I confirm that the information provided is correct. *</label>
+        </div>
+
+        <div class="actions">
+            <input type="reset" class="btn" value="Clear Form">
+            <input type="submit" id="submitBtn" class="btn" value="Register Employee">
+        </div>
+
+    </form>
+
+</body>
+</html>
