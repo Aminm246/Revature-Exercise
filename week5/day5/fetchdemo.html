@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Demo</title>
+</head>
+<body>
+    <h2>Fetch Demo</h2>
+    <button onclick="getuser()">Get User</button>
+
+    <div id="result">
+
+    </div>
+
+    <script>
+
+        function getuser() {
+            //get json data
+            fetch("https://jsonplaceholder.typicode.com/users")
+            //converts response to json format
+            .then((response) => {
+                response.json()
+                .then(data => {
+                    let output = "";
+                    data.forEach(user => {
+                        output += "<p>";
+                        output += "ID: " + user.id + "<br>";
+                        output += "Name: " + user.name + "<br>";
+                        output += "Username: " + user.username + "<br>";
+                        output += "Email: " + user.email + "<br>";
+                        output += "Street: " + user.address.street + "<br>";
+                        output += "Suite: " + user.address.suite + "<br>";
+                        output += "City: " + user.address.city + "<br>";
+                        output += "Zipcode: " + user.address.zipcode + "<br>";
+                        output += "Latitude: " + user.address.geo.lat + "<br>";
+                        output += "Longitude: " + user.address.geo.lng + "<br>";
+                        output += "Phone: " + user.phone + "<br>";
+                        output += "Website: " + user.website + "<br>";
+                        output += "Company: " + user.company.name + "<br>";
+                        output += "Catch Phrase: " + user.company.catchPhrase + "<br>";
+                        output += "Business: " + user.company.bs;
+                        output += "</p><hr>";
+                    });
+                    document.getElementById("result").innerHTML = output;
+                    console.log("Success");
+            })
+            .catch((error) => {
+                console.log(`Error: ${error}`);
+            })
+        })
+        }
+    </script>
+</body>
+</html>
