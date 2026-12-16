@@ -11,3 +11,4 @@
 | 5 | Diagonal Difference | Easy | 2026-12-11 | Java | HackerRank |
 | 6 | Birthday Cake Candles | Easy | 2026-12-14 | Java | HackerRank |
 | 7 | Plus Minus | Easy | 2026-12-15 | Java | HackerRank |
+| 8 | Mini-Max Sum | Easy | 2026-12-16 | Java | HackerRank |
