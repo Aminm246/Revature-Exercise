@@ -1,0 +1,518 @@
+2026-12-16 10:04:11 INFO  com.banking.Main - Banking application started
+2026-12-16 10:04:46 INFO  c.b.database.DBConnection - Database configuration loaded from db.properties
+2026-12-16 10:04:46 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:04:46 INFO  c.b.o.BankingOperations - Customer created with ID 7
+2026-12-16 10:05:07 WARN  c.banking.utility.InputUtility - Invalid account type entered
+2026-12-16 10:05:14 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:05:14 WARN  c.b.o.BankingOperations - Account creation rejected: customer 3 does not exist
+2026-12-16 10:28:13 WARN  c.b.o.BankingOperations - Transfer rejected: sender and receiver are the same account 1001
+2026-12-16 10:28:34 INFO  c.b.database.DBConnection - Database configuration loaded from db.properties
+2026-12-16 10:28:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:34 INFO  c.b.o.BankingOperations - Customer created with ID 8
+2026-12-16 10:28:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:34 INFO  c.b.o.BankingOperations - Current account 7620099678 created for customer 8
+2026-12-16 10:28:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:34 INFO  c.b.o.BankingOperations - Current account 6710455178 created for customer 8
+2026-12-16 10:28:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:34 INFO  c.b.o.BankingOperations - Deposit of 1000.00 completed on account 7620099678
+2026-12-16 10:28:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:34 INFO  c.b.o.BankingOperations - Deposit of 1000.00 completed on account 6710455178
+2026-12-16 10:28:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-b48e53d4-4e5f-42f0-8d4c-4bb0ebab4768 committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-86fb163d-a323-458e-b410-800733bde958 committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-2567c428-db87-4fe3-803f-cb9fdd03491c committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-a981f099-0286-45e5-bfb6-1080206d1338 committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-26564e48-2f9c-4470-b738-7201d780edfa committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-75cd6505-3e2a-41ef-af18-64ea8528a9af committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-29c40c65-af18-4928-b26e-e0fa66a7a038 committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-cb3257af-0bba-4cb5-b2a7-42b50c775f83 committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-939deb2e-3ed4-493c-a33a-258351065743 committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-94ab3409-7ed6-4d0e-b7cb-e7835efaba68 committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-b7b08a09-e19f-40bb-9108-eb4a1c784bc6 committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-97533893-29b6-426f-a73f-d2cb3be0fa29 committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-15abfde0-2402-4f66-b078-00a16127e22c committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-139e8395-d981-4a32-8dbf-912672e601e9 committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-cdc08bba-d611-4b7b-bc3e-758ef9db0bb6 committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-7abdaacd-7297-4cc9-838c-75b8a57133fb committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-5de2b60b-b77c-48c5-bad7-8cf02579a609 committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-6bc8330d-56a8-4b86-a325-1e1cf8dc2fa1 committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-3ea33910-47b2-4aa4-81f5-7e07564b1f6d committed: 5.00 from account 7620099678 to account 6710455178
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Transfer TRF-b25e38c9-c9f5-4325-9d96-ac5d0dc92eae committed: 5.00 from account 6710455178 to account 7620099678
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 7620099678
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 INFO  c.b.o.BankingOperations - Loaded 31 transactions for account 7620099678
+2026-12-16 10:28:35 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:28:35 WARN  c.b.o.BankingOperations - Transfer rejected: sender and receiver are the same account 1001
+2026-12-16 10:29:23 INFO  com.banking.Main - Banking application started
+2026-12-16 10:29:59 INFO  c.b.database.DBConnection - Database configuration loaded from db.properties
+2026-12-16 10:29:59 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:29:59 INFO  c.b.o.BankingOperations - Loaded 3 transactions for account 5378012606
+2026-12-16 10:30:07 INFO  com.banking.Main - Banking application closed
+2026-12-16 10:30:24 INFO  com.banking.Main - Banking application started
+2026-12-16 10:30:34 INFO  c.b.database.DBConnection - Database configuration loaded from db.properties
+2026-12-16 10:30:34 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:30:34 INFO  c.b.o.BankingOperations - Loaded 3 transactions for account 5378012606
+2026-12-16 10:32:42 WARN  c.b.o.BankingOperations - Transfer rejected: sender and receiver are the same account 1001
+2026-12-16 10:32:42 INFO  c.b.database.DBConnection - Database configuration loaded from db.properties
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Customer created with ID 9
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Current account 4292612238 created for customer 9
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Current account 1935651746 created for customer 9
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 1000.00 completed on account 4292612238
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 1000.00 completed on account 1935651746
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-e56a3f90-83e5-4b1a-a44c-43143e8360f2 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-00d741c5-7a4e-43f4-981a-901bb03e46c3 committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-46956740-d7cf-42c7-97eb-35713e0c553d committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-809dc723-7799-4af4-b0f1-d788b930b968 committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-2581541a-7322-4b8c-aef7-08ddc5d58769 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-496ac0d0-13d6-4f85-8d06-f303a0c10ac3 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-dbeb4fe5-4e3d-4b8e-85c1-07914973483b committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-2b8dc1fc-75ba-420f-8889-7daaaca9dc85 committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-aa3e345f-215b-4ca4-8451-194e7936901c committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-5ea13416-7171-421d-83fa-fdeeb66731c5 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-f897cc45-4f67-44c8-bdfb-2306acd0c796 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-5de50a45-b5c6-4ff6-b98f-0e3bd8211415 committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-0b686967-daaa-4921-a442-4948c811101f committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-4221f9df-c5b3-42ad-b417-53ed422c7631 committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-64b590b5-6eac-4454-ac2d-c97fe3848686 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-1c36a156-d89c-4d85-8383-edda9c010f09 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-f7984c9f-8697-47c0-b394-6978a9e860e4 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-b555adf2-b3cb-4c43-ab75-5e553c2c6395 committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-a940c7df-f7b4-410f-9f72-2121b017f1c4 committed: 5.00 from account 4292612238 to account 1935651746
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Transfer TRF-8e4a1843-05af-491e-bd9c-425d6dafe3f7 committed: 5.00 from account 1935651746 to account 4292612238
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4292612238
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:32:43 INFO  c.b.o.BankingOperations - Loaded 31 transactions for account 4292612238
+2026-12-16 10:32:43 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:43:39 INFO  com.banking.Main - Banking application started
+2026-12-16 10:43:51 WARN  c.banking.utility.InputUtility - Invalid email format entered
+2026-12-16 10:44:02 WARN  c.banking.utility.InputUtility - Invalid email format entered
+2026-12-16 10:44:10 WARN  c.banking.utility.InputUtility - Invalid phone format entered
+2026-12-16 10:44:21 WARN  c.banking.utility.InputUtility - Invalid phone format entered
+2026-12-16 10:44:30 WARN  c.banking.utility.InputUtility - Invalid phone format entered
+2026-12-16 10:44:38 INFO  c.b.database.DBConnection - Database configuration loaded from db.properties
+2026-12-16 10:44:39 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:44:39 INFO  c.b.o.BankingOperations - Customer created with ID 1
+2026-12-16 10:45:01 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:45:01 INFO  c.b.o.BankingOperations - Savings account 1697047743 created for customer 1
+2026-12-16 10:45:08 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:45:33 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:45:33 INFO  c.b.o.BankingOperations - Deposit of 4 completed on account 1697047743
+2026-12-16 10:45:52 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:46:05 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:46:40 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:46:40 DEBUG c.b.o.BankingOperations - Transaction rolled back
+2026-12-16 10:46:40 WARN  c.b.o.BankingOperations - Withdrawal rejected on account 1697047743: A savings account must keep a minimum balance of $5.00. Current balance: $4.00
+2026-12-16 10:56:59 INFO  com.banking.Main - Banking application started
+2026-12-16 10:57:30 INFO  c.b.database.DBConnection - Database configuration loaded from db.properties
+2026-12-16 10:57:31 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:57:31 INFO  c.b.o.BankingOperations - Customer created with ID 2
+2026-12-16 10:57:47 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 10:57:47 INFO  c.b.o.BankingOperations - Savings account 7574437345 created for customer 2 with opening deposit 5
+2026-12-16 11:40:50 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 11:40:50 INFO  c.b.o.BankingOperations - Savings account 1958268641 created for customer 2 with opening deposit 5
+2026-12-16 11:41:26 DEBUG c.b.database.DBConnection - Database connection opened
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:44 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 11:41:45 WARN  c.banking.utility.InputUtility - Invalid long number entered
+2026-12-16 12:12:35 INFO  com.banking.Main - Banking application started
+2026-12-16 12:12:47 WARN  c.b.u.InputUtility - Invalid name format entered
+2026-12-16 12:13:11 WARN  c.b.u.InputUtility - Invalid email format entered
+2026-12-16 12:13:27 WARN  c.b.u.InputUtility - Invalid phone format entered
+2026-12-16 12:13:39 INFO  c.b.d.DBConnection - Database configuration loaded from db.properties
+2026-12-16 12:13:40 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:13:40 INFO  c.b.o.BankingOperations - Customer created with ID 3
+2026-12-16 12:14:15 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:14:15 INFO  c.b.o.BankingOperations - Current account 7999914490 created for customer 3 with opening deposit 0
+2026-12-16 12:14:38 WARN  c.b.u.InputUtility - Invalid amount format entered
+2026-12-16 12:14:48 WARN  c.b.u.InputUtility - Invalid amount format entered
+2026-12-16 12:14:50 WARN  c.b.u.InputUtility - Invalid amount format entered
+2026-12-16 12:14:58 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:14:58 INFO  c.b.o.BankingOperations - Deposit of 10.1 completed on account 7999914490
+2026-12-16 12:15:25 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:15:25 INFO  c.b.o.BankingOperations - Current account 4825476478 created for customer 3 with opening deposit 100
+2026-12-16 12:15:37 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:16:18 WARN  c.b.u.InputUtility - Invalid opening deposit format entered
+2026-12-16 12:16:26 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:16:26 INFO  c.b.o.BankingOperations - Savings account 2367542675 created for customer 3 with opening deposit 5
+2026-12-16 12:16:56 WARN  c.b.u.InputUtility - Account number with the wrong length entered
+2026-12-16 12:17:06 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:17:06 DEBUG c.b.o.BankingOperations - Transaction rolled back
+2026-12-16 12:17:06 WARN  c.b.o.BankingOperations - Withdrawal rejected on account 2367542675: A savings account must keep a minimum balance of $5.00. Current balance: $5.00
+2026-12-16 12:18:06 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:18:06 INFO  c.b.o.BankingOperations - Transfer TRF-523945dd-cb22-43be-be45-300650f472f1 committed: 50 from account 4825476478 to account 2367542675
+2026-12-16 12:18:13 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:18:41 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:18:41 INFO  c.b.o.BankingOperations - Loaded 2 transactions for account 2367542675
+2026-12-16 12:19:17 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:19:17 INFO  c.b.o.BankingOperations - Loaded 2 transactions for account 4825476478
+2026-12-16 12:19:33 INFO  com.banking.Main - Banking application closed
+2026-12-16 12:25:19 INFO  com.banking.Main - Banking application started
+2026-12-16 12:25:46 INFO  c.b.d.DBConnection - Database configuration loaded from db.properties
+2026-12-16 12:25:46 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:25:46 INFO  c.b.o.BankingOperations - Customer created with ID 4
+2026-12-16 12:25:56 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:25:56 INFO  c.b.o.BankingOperations - Savings account 1809050912 created for customer 4 with opening deposit 5
+2026-12-16 12:26:15 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:26:15 INFO  c.b.o.BankingOperations - Current account 6055894427 created for customer 4 with opening deposit 100
+2026-12-16 12:26:49 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:26:49 INFO  c.b.o.BankingOperations - Transfer TRF-1e547492-da1e-4df4-8a15-75f7f0687872 committed: 5 from account 6055894427 to account 1809050912
+2026-12-16 12:27:11 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 12:27:11 DEBUG c.b.o.BankingOperations - Transaction rolled back
+2026-12-16 12:27:11 WARN  c.b.o.BankingOperations - Transfer from 1809050912 to 6055894427 rejected: A savings account must keep a minimum balance of $5.00. Current balance: $10.00
+2026-12-16 12:27:34 WARN  c.b.u.InputUtility - Invalid amount format entered
+2026-12-16 20:43:15 INFO  c.b.d.DBConnection - Database configuration loaded from db.properties
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Customer created with ID 5
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Current account 1638002729 created for customer 5 with opening deposit 0
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Current account 3774736946 created for customer 5 with opening deposit 0
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 1000.00 completed on account 1638002729
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 1000.00 completed on account 3774736946
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Savings account 4080248087 created for customer 5 with opening deposit 5.00
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.o.BankingOperations - Transaction rolled back
+2026-12-16 20:43:16 WARN  c.b.o.BankingOperations - Withdrawal rejected on account 4080248087: A savings account must keep a minimum balance of $5.00. Current balance: $5.00
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Loaded 1 transactions for account 4080248087
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-eb0b7ab1-6f22-4620-aef2-0ce1242f69cf committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-98cf0be9-8689-4e97-977b-c55f3c12ef01 committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-3aed1f9a-bac6-4bfd-8271-7dd464837479 committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-3581a3ae-aed4-4989-9c5d-961d5965f200 committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-b2fefe7e-587f-4b8a-a3f0-97e584b5e669 committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-986d35e2-1e62-4881-845e-3290b1fcc5e0 committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-0a2adb98-bed4-49d7-b32a-0a5d3afffddc committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-8db3e270-1634-41df-9b4a-799514f76e73 committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-e61a088e-05eb-4d5b-9e26-a6c3ab884a6f committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-20a4c6a0-6489-4277-8326-ec3a3037b4c4 committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-8fe54aff-3ed0-4acc-962f-87927ff68597 committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-936353bb-cf99-4700-8fea-9d736ebf169d committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-8b07fa22-66e0-45b9-9b78-2f24d574299e committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-ccff800d-fd90-431a-95b7-b689b7315561 committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-1dae3e16-dbef-4725-87b6-f20ad7ecdb16 committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-34262f74-09a6-4190-abf9-d561990df766 committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-195b3de4-c3d9-4f76-9401-8d97f85df51b committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-b44800fe-32a2-4474-a2dc-c4ffdee3d1e8 committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-80e9f453-c3a4-494f-809f-6ce83c8d04e8 committed: 5.00 from account 1638002729 to account 3774736946
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Transfer TRF-3500d0f6-d6d5-4f66-b846-43f8c837214a committed: 5.00 from account 3774736946 to account 1638002729
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 1638002729
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 INFO  c.b.o.BankingOperations - Loaded 31 transactions for account 1638002729
+2026-12-16 20:43:16 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:43:16 WARN  c.b.o.BankingOperations - Transfer rejected: sender and receiver are the same account 1001
+2026-12-16 20:43:16 WARN  c.b.o.BankingOperations - Savings account creation rejected: opening deposit is below the minimum
+2026-12-16 20:43:16 WARN  c.b.o.BankingOperations - Savings account creation rejected: opening deposit is below the minimum
+2026-12-16 20:44:47 INFO  com.banking.Main - Banking application started
+2026-12-16 20:46:21 WARN  c.b.o.BankingOperations - Transfer rejected: sender and receiver are the same account 1001
+2026-12-16 20:46:21 WARN  c.b.o.BankingOperations - Savings account creation rejected: opening deposit is below the minimum
+2026-12-16 20:46:21 WARN  c.b.o.BankingOperations - Savings account creation rejected: opening deposit is below the minimum
+2026-12-16 20:46:21 INFO  c.b.d.DBConnection - Database configuration loaded from db.properties
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Customer created with ID 6
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Current account 4482506987 created for customer 6 with opening deposit 0
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Current account 1621018898 created for customer 6 with opening deposit 0
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 1000.00 completed on account 4482506987
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 1000.00 completed on account 1621018898
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Savings account 8944671793 created for customer 6 with opening deposit 5.00
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.o.BankingOperations - Transaction rolled back
+2026-12-16 20:46:22 WARN  c.b.o.BankingOperations - Withdrawal rejected on account 8944671793: A savings account must keep a minimum balance of $5.00. Current balance: $5.00
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Loaded 1 transactions for account 8944671793
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-63cb14f9-4db7-40af-b323-e915c5548196 committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-0ca2e022-49dc-4443-8c8f-6115833cd816 committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-c99f9adb-4961-4e2c-879a-532c296ce37b committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-73dc7c27-4c72-4283-88f9-783f701c1162 committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-610a7dd7-af60-4593-8a10-e55ad6ce2666 committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-e3b9bd64-8cf6-4332-b83c-f6f0ea935307 committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-3265a218-8a91-47c5-b2b1-b0ae0d615bda committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-b9895a59-3d93-428f-a7e4-e0b723a2075d committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-aa288890-ea4c-44ec-89c2-bba568729b97 committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-0869e709-af3d-4476-8615-0bb31956afc0 committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-872ba90d-0f60-49bc-849b-9c426425b7f3 committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-d24767d4-2e6e-4946-9531-77b8033316f8 committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-ce20b3e1-8517-4e51-8bcb-4b2f304ec93e committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-865333e2-3423-4535-84b4-ba502d51a946 committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-10170f47-322f-442c-a5ba-028924e1482e committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-75b82673-2bd6-4f77-8914-f201d299df84 committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-8ca15687-4a0e-42ea-a11d-ea4cdfa07f52 committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-8e5e13f2-0ddf-4654-85cf-92267d45ed7b committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-764888f9-5344-4b7d-bd52-b179e7db034f committed: 5.00 from account 1621018898 to account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Transfer TRF-3bff02ee-fe4f-41af-af58-fcaff7be91ad committed: 5.00 from account 4482506987 to account 1621018898
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Deposit of 10.00 completed on account 4482506987
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 20:46:22 INFO  c.b.o.BankingOperations - Loaded 31 transactions for account 4482506987
+2026-12-16 20:46:22 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 22:40:17 INFO  com.banking.Main - Banking application started
+2026-12-16 22:40:46 INFO  c.b.d.DBConnection - Database configuration loaded from db.properties
+2026-12-16 22:40:46 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 22:40:46 INFO  c.b.o.BankingOperations - Customer created with ID 7
+2026-12-16 22:41:01 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 22:41:01 INFO  c.b.o.BankingOperations - Savings account 2956477056 created for customer 7 with opening deposit 5
+2026-12-16 23:07:59 INFO  com.banking.Main - Banking application started
+2026-12-16 23:08:07 WARN  c.b.u.InputUtility - Invalid email format entered
+2026-12-16 23:08:18 WARN  c.b.u.InputUtility - Invalid phone format entered
+2026-12-16 23:08:22 INFO  c.b.d.DBConnection - Database configuration loaded from db.properties
+2026-12-16 23:08:23 DEBUG c.b.d.DBConnection - Database connection opened
+2026-12-16 23:08:23 INFO  c.b.o.BankingOperations - Customer created with ID 8

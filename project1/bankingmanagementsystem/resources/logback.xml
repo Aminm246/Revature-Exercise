@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+	<!-- CONSOLE: what you see in the Eclipse/STS Console while the program
+	runs. -->
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<!-- A threshold hides everything BELOW the chosen level from the
+		console only.
+		     Levels from least to most serious: TRACE, DEBUG, INFO, WARN, ERROR.
+		     ERROR keeps the demo screen clean (only real database problems appear).
+		     Change it to WARN or INFO if you want to show more log lines on screen.
+		     The file appender below is NOT affected, so the log file still records
+		everything. -->
+		<filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+			<level>ERROR</level>
+		</filter>
+		<encoder>
+			<!-- Time, level, shortened class name, then the message. -->
+			<pattern>%d{HH:mm:ss} %-5level %logger{20} - %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<!-- FILE: writes every log line to logs/banking.log, and starts a new file
+	each day. -->
+	<appender name="FILE"
+		class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>logs/banking.log</file>
+		<rollingPolicy
+			class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+			<!-- Yesterday's log is renamed with its date, for example
+			banking.2026-12-15.log. -->
+			<fileNamePattern>logs/banking.%d{yyyy-MM-dd}.log</fileNamePattern>
+			<!-- Keep 7 days of old logs, then delete the oldest automatically. -->
+			<maxHistory>7</maxHistory>
+		</rollingPolicy>
+		<encoder>
+			<!-- The file also shows the date, because it can hold several days. -->
+			<pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{20} - %msg%n</pattern>
+		</encoder>
+	</appender>
+
+	<!-- ROOT: DEBUG means the loggers accept everything from DEBUG upward.
+	     Each appender above then decides what it actually shows or saves. -->
+	<root level="DEBUG">
+		<appender-ref ref="CONSOLE" />
+		<appender-ref ref="FILE" />
+	</root>
+
+</configuration>
