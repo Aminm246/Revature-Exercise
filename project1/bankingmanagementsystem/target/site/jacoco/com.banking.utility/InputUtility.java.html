@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InputUtility.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BankingProject</a> &gt; <a href="index.source.html" class="el_package">com.banking.utility</a> &gt; <span class="el_source">InputUtility.java</span></div><h1>InputUtility.java</h1><pre class="source lang-java linenums">package com.banking.utility;
+
+import java.math.BigDecimal;
+import java.util.Locale;
+import java.util.Scanner;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+// Console input helpers AND the rules for what counts as valid input.
+// The read...() methods keep asking until the user types a valid value (validation rule 11).
+// The is...() and normalize...() methods hold the rules, so BankingOperations can reuse them as a safety net.
+// The logger records WHAT kind of input was bad, but never the text itself (it could be an email or phone).
+public class InputUtility {
+
+<span class="fc" id="L18">	private static final Logger logger = LoggerFactory.getLogger(InputUtility.class);</span>
+
+	// One shared Scanner for the whole program. Several Scanners on System.in cause
+	// bugs.
+<span class="fc" id="L22">	private static final Scanner scanner = new Scanner(System.in);</span>
+
+	// A regex (regular expression) describes the allowed shape of a piece of text.
+	// Name: starts with a letter, then letters, spaces, periods, apostrophes or
+	// hyphens. 2 to 100 characters.
+<span class="fc" id="L27">	private static final Pattern NAME_PATTERN = Pattern.compile(&quot;^\\p{L}[\\p{L} .'-]{1,99}$&quot;);</span>
+
+	// Email: name part, one @, then a domain such as mail.co.uk. No double dots, no
+	// spaces.
+<span class="fc" id="L31">	private static final Pattern EMAIL_PATTERN = Pattern</span>
+<span class="fc" id="L32">			.compile(&quot;^[A-Za-z0-9]+([._%+-][A-Za-z0-9]+)*@([A-Za-z0-9]+(-[A-Za-z0-9]+)*\\.)+[A-Za-z]{2,}$&quot;);</span>
+
+	// Phone: optional + then 10 to 14 digits (at most 15 characters, the size of
+	// the database column).
+<span class="fc" id="L36">	private static final Pattern PHONE_PATTERN = Pattern.compile(&quot;^\\+?[0-9]{10,14}$&quot;);</span>
+
+	// Amount: digits with an optional decimal part of 1 or 2 digits. This blocks
+	// &quot;-5&quot;, &quot;1e3&quot; and &quot;1.234&quot;.
+<span class="fc" id="L40">	private static final Pattern AMOUNT_PATTERN = Pattern.compile(&quot;^[0-9]+(\\.[0-9]{1,2})?$&quot;);</span>
+
+	// DECIMAL(12,2) can hold at most 10 digits before the decimal point.
+<span class="fc" id="L43">	private static final BigDecimal MAX_AMOUNT = new BigDecimal(&quot;9999999999.99&quot;);</span>
+
+	// Collections: a Set is ideal for &quot;is this value allowed?&quot; checks.
+<span class="fc" id="L46">	private static final Set&lt;String&gt; ACCOUNT_TYPES = Set.of(&quot;savings&quot;, &quot;current&quot;);</span>
+<span class="fc" id="L47">	private static final Set&lt;String&gt; TRANSACTION_TYPES = Set.of(&quot;DEPOSIT&quot;, &quot;WITHDRAWAL&quot;, &quot;TRANSFER&quot;);</span>
+
+	private InputUtility() {
+	} // only static methods, so nobody creates an object
+
+	// ------------------------------------------------------------ VALIDATION RULES
+
+	public static boolean isValidName(String name) {
+		// Every check starts with a null test, because calling a method on null would
+		// crash.
+<span class="fc bfc" id="L57" title="All 4 branches covered.">		return name != null &amp;&amp; NAME_PATTERN.matcher(name.trim()).matches();</span>
+	}
+
+	public static boolean isValidEmail(String email) {
+<span class="fc bfc" id="L61" title="All 2 branches covered.">		if (email == null) {</span>
+<span class="fc" id="L62">			return false;</span>
+		}
+<span class="fc" id="L64">		String trimmed = email.trim();</span>
+		// Length is checked because the database column holds at most 100 characters.
+<span class="pc bpc" id="L66" title="1 of 4 branches missed.">		return trimmed.length() &lt;= 100 &amp;&amp; EMAIL_PATTERN.matcher(trimmed).matches();</span>
+	}
+
+	// Emails are stored in lower case so &quot;Ann@Mail.com&quot; and &quot;ann@mail.com&quot; are the
+	// same customer.
+	// Locale.ROOT avoids odd results on computers set to languages like Turkish.
+	public static String normalizeEmail(String email) {
+<span class="fc" id="L73">		return email.trim().toLowerCase(Locale.ROOT);</span>
+	}
+
+	// Removes spaces, brackets, dots and dashes, so &quot;(111) 222-3333&quot; becomes
+	// &quot;1112223333&quot;.
+	public static String normalizePhone(String phone) {
+<span class="pc bpc" id="L79" title="1 of 2 branches missed.">		return phone == null ? &quot;&quot; : phone.replaceAll(&quot;[\\s().-]&quot;, &quot;&quot;);</span>
+	}
+
+	public static boolean isValidPhone(String phone) {
+<span class="fc" id="L83">		return PHONE_PATTERN.matcher(normalizePhone(phone)).matches();</span>
+	}
+
+	// Checks the TEXT of an amount before it is converted to a number.
+	public static boolean isValidAmountFormat(String text) {
+<span class="pc bpc" id="L88" title="1 of 4 branches missed.">		return text != null &amp;&amp; AMOUNT_PATTERN.matcher(text.trim()).matches();</span>
+	}
+
+	// Checks the NUMBER: greater than zero and small enough for the database
+	// column.
+	public static boolean isValidAmount(BigDecimal amount) {
+<span class="fc bfc" id="L94" title="All 6 branches covered.">		return amount != null &amp;&amp; amount.compareTo(BigDecimal.ZERO) &gt; 0 &amp;&amp; amount.compareTo(MAX_AMOUNT) &lt;= 0;</span>
+	}
+
+	public static boolean isValidAccountType(String type) {
+<span class="pc bpc" id="L98" title="1 of 4 branches missed.">		return type != null &amp;&amp; ACCOUNT_TYPES.contains(type.trim().toLowerCase(Locale.ROOT));</span>
+	}
+
+	// Turns &quot;savings&quot; or &quot;SAVINGS&quot; into &quot;Savings&quot; (and the same for Current).
+	public static String normalizeAccountType(String type) {
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		if (!isValidAccountType(type)) {</span>
+<span class="fc" id="L104">			throw new IllegalArgumentException(&quot;Account type must be Savings or Current.&quot;);</span>
+		}
+<span class="fc bfc" id="L106" title="All 2 branches covered.">		return type.trim().toLowerCase(Locale.ROOT).equals(&quot;savings&quot;) ? &quot;Savings&quot; : &quot;Current&quot;;</span>
+	}
+
+	// Generated account numbers are always 10 digits.
+	public static boolean isValidAccountNumber(long accountNumber) {
+<span class="fc bfc" id="L111" title="All 4 branches covered.">		return accountNumber &gt;= 1_000_000_000L &amp;&amp; accountNumber &lt;= 9_999_999_999L;</span>
+	}
+
+	public static boolean isValidCustomerId(int customerId) {
+<span class="fc bfc" id="L115" title="All 2 branches covered.">		return customerId &gt; 0;</span>
+	}
+
+	public static boolean isValidTransactionType(String type) {
+<span class="fc bfc" id="L119" title="All 4 branches covered.">		return type != null &amp;&amp; TRANSACTION_TYPES.contains(type.trim().toUpperCase(Locale.ROOT));</span>
+	}
+
+	// ------------------------------------------------------------ CONSOLE READERS
+
+	// Reads a line of text. nextLine() is used everywhere so leftover newlines
+	// never cause trouble.
+	public static String readString(String prompt) {
+<span class="nc" id="L127">		System.out.print(prompt);</span>
+<span class="nc" id="L128">		return scanner.nextLine().trim();</span>
+	}
+
+	// Reads a whole number (used for the menu choice).
+	public static int readInt(String prompt) {
+		while (true) {
+<span class="nc" id="L134">			String text = readString(prompt);</span>
+			try {
+<span class="nc" id="L136">				return Integer.parseInt(text);</span>
+<span class="nc" id="L137">			} catch (NumberFormatException e) {</span>
+<span class="nc" id="L138">				logger.warn(&quot;Invalid whole number entered&quot;);</span>
+<span class="nc" id="L139">				System.out.println(&quot;Please enter a valid whole number.&quot;);</span>
+			}
+<span class="nc" id="L141">		}</span>
+	}
+
+	// Reads a long number (account numbers are too big for int).
+	public static long readLong(String prompt) {
+		while (true) {
+<span class="nc" id="L147">			String text = readString(prompt);</span>
+			try {
+<span class="nc" id="L149">				return Long.parseLong(text);</span>
+<span class="nc" id="L150">			} catch (NumberFormatException e) {</span>
+<span class="nc" id="L151">				logger.warn(&quot;Invalid long number entered&quot;);</span>
+<span class="nc" id="L152">				System.out.println(&quot;Please enter a valid number.&quot;);</span>
+			}
+<span class="nc" id="L154">		}</span>
+	}
+
+	// Customer name, for example &quot;Amin Mohamed&quot; or &quot;Mary-Jane O'Neil&quot;.
+	public static String readName(String prompt) {
+		while (true) {
+<span class="nc" id="L160">			String text = readString(prompt);</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">			if (isValidName(text)) {</span>
+<span class="nc" id="L162">				return text;</span>
+			}
+<span class="nc" id="L164">			logger.warn(&quot;Invalid name format entered&quot;);</span>
+<span class="nc" id="L165">			System.out.println(</span>
+					&quot;Invalid name. Use 2 to 100 letters. Spaces, apostrophes, hyphens and periods are allowed.&quot;);
+<span class="nc" id="L167">		}</span>
+	}
+
+	// Email, for example &quot;amin@email.com&quot;. Returned in lower case.
+	public static String readEmail(String prompt) {
+		while (true) {
+<span class="nc" id="L173">			String text = readString(prompt);</span>
+<span class="nc bnc" id="L174" title="All 2 branches missed.">			if (isValidEmail(text)) {</span>
+<span class="nc" id="L175">				return normalizeEmail(text);</span>
+			}
+<span class="nc" id="L177">			logger.warn(&quot;Invalid email format entered&quot;);</span>
+<span class="nc" id="L178">			System.out.println(&quot;Invalid email. Use the format name@domain.com (max 100 characters).&quot;);</span>
+<span class="nc" id="L179">		}</span>
+	}
+
+	// Phone, for example &quot;111-222-3333&quot; or &quot;+14155552671&quot;. Returned with only
+	// digits (and a leading +).
+	public static String readPhone(String prompt) {
+		while (true) {
+<span class="nc" id="L186">			String text = readString(prompt);</span>
+<span class="nc bnc" id="L187" title="All 2 branches missed.">			if (isValidPhone(text)) {</span>
+<span class="nc" id="L188">				return normalizePhone(text);</span>
+			}
+<span class="nc" id="L190">			logger.warn(&quot;Invalid phone format entered&quot;);</span>
+<span class="nc" id="L191">			System.out.println(</span>
+					&quot;Invalid phone. Enter 10 to 14 digits, with an optional leading + (dashes and spaces are fine).&quot;);
+<span class="nc" id="L193">		}</span>
+	}
+
+	public static int readCustomerId(String prompt) {
+		while (true) {
+<span class="nc" id="L198">			int id = readInt(prompt);</span>
+<span class="nc bnc" id="L199" title="All 2 branches missed.">			if (isValidCustomerId(id)) {</span>
+<span class="nc" id="L200">				return id;</span>
+			}
+<span class="nc" id="L202">			System.out.println(&quot;Customer ID must be a positive number.&quot;);</span>
+<span class="nc" id="L203">		}</span>
+	}
+
+	public static long readAccountNumber(String prompt) {
+		while (true) {
+<span class="nc" id="L208">			long number = readLong(prompt);</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">			if (isValidAccountNumber(number)) {</span>
+<span class="nc" id="L210">				return number;</span>
+			}
+<span class="nc" id="L212">			logger.warn(&quot;Account number with the wrong length entered&quot;);</span>
+<span class="nc" id="L213">			System.out.println(&quot;Account numbers have exactly 10 digits.&quot;);</span>
+<span class="nc" id="L214">		}</span>
+	}
+
+	// Money as BigDecimal (never double, to avoid rounding errors).
+	public static BigDecimal readAmount(String prompt) {
+		while (true) {
+<span class="nc" id="L220">			String text = readString(prompt);</span>
+<span class="nc bnc" id="L221" title="All 2 branches missed.">			if (!isValidAmountFormat(text)) {</span>
+<span class="nc" id="L222">				logger.warn(&quot;Invalid amount format entered&quot;);</span>
+<span class="nc" id="L223">				System.out.println(&quot;Enter a positive amount with at most 2 decimal places, for example 100.50&quot;);</span>
+<span class="nc" id="L224">				continue; // skip the rest of this loop pass and ask again</span>
+			}
+<span class="nc" id="L226">			BigDecimal amount = new BigDecimal(text.trim());</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">			if (isValidAmount(amount)) {</span>
+<span class="nc" id="L228">				return amount;</span>
+			}
+<span class="nc" id="L230">			System.out.println(&quot;Amount must be greater than zero and no more than 9,999,999,999.99&quot;);</span>
+<span class="nc" id="L231">		}</span>
+	}
+
+	// Reads the opening deposit for a new account. Unlike readAmount, zero is
+	// allowed when the
+	// minimum is zero (a Current account). A Savings account passes its own minimum
+	// ($5.00).
+	public static BigDecimal readOpeningDeposit(String prompt, BigDecimal minimum) {
+		while (true) {
+<span class="nc" id="L240">			String text = readString(prompt);</span>
+<span class="nc bnc" id="L241" title="All 2 branches missed.">			if (!isValidAmountFormat(text)) {</span>
+<span class="nc" id="L242">				logger.warn(&quot;Invalid opening deposit format entered&quot;);</span>
+				// The format check also rejects negative numbers and letters, so the message
+				// names them.
+<span class="nc" id="L245">				System.out.println(&quot;Enter an amount of 0 or more with at most 2 decimal places, &quot;</span>
+						+ &quot;for example 5.00 (no negative numbers or letters).&quot;);
+<span class="nc" id="L247">				continue; // skip the rest of this loop pass and ask again</span>
+			}
+<span class="nc" id="L249">			BigDecimal amount = new BigDecimal(text.trim());</span>
+			// compareTo is negative when amount is smaller than the minimum.
+<span class="nc bnc" id="L251" title="All 2 branches missed.">			if (amount.compareTo(minimum) &lt; 0) {</span>
+<span class="nc" id="L252">				System.out.println(&quot;The opening deposit must be at least $&quot; + minimum);</span>
+<span class="nc" id="L253">				continue;</span>
+			}
+<span class="nc bnc" id="L255" title="All 2 branches missed.">			if (amount.compareTo(MAX_AMOUNT) &gt; 0) {</span>
+<span class="nc" id="L256">				System.out.println(&quot;Amount must be no more than 9,999,999,999.99&quot;);</span>
+<span class="nc" id="L257">				continue;</span>
+			}
+<span class="nc" id="L259">			return amount;</span>
+		}
+	}
+
+	// Returns &quot;Savings&quot; or &quot;Current&quot;.
+	public static String readAccountType(String prompt) {
+		while (true) {
+<span class="nc" id="L266">			String text = readString(prompt);</span>
+<span class="nc bnc" id="L267" title="All 2 branches missed.">			if (isValidAccountType(text)) {</span>
+<span class="nc" id="L268">				return normalizeAccountType(text);</span>
+			}
+<span class="nc" id="L270">			logger.warn(&quot;Invalid account type entered&quot;);</span>
+<span class="nc" id="L271">			System.out.println(&quot;Account type must be Savings or Current.&quot;);</span>
+<span class="nc" id="L272">		}</span>
+	}
+
+	// Returns a valid transaction type in upper case, or &quot;&quot; when the user just
+	// presses Enter (meaning &quot;all&quot;).
+	public static String readTransactionFilter(String prompt) {
+		while (true) {
+<span class="nc" id="L279">			String text = readString(prompt);</span>
+<span class="nc bnc" id="L280" title="All 2 branches missed.">			if (text.isEmpty()) {</span>
+<span class="nc" id="L281">				return &quot;&quot;;</span>
+			}
+<span class="nc bnc" id="L283" title="All 2 branches missed.">			if (isValidTransactionType(text)) {</span>
+<span class="nc" id="L284">				return text.toUpperCase(Locale.ROOT);</span>
+			}
+<span class="nc" id="L286">			System.out.println(&quot;Type DEPOSIT, WITHDRAWAL or TRANSFER, or press Enter to see everything.&quot;);</span>
+<span class="nc" id="L287">		}</span>
+	}
+
+	// Returns true for y/yes and false for n/no.
+	public static boolean readYesNo(String prompt) {
+		while (true) {
+<span class="nc" id="L293">			String text = readString(prompt).toLowerCase(Locale.ROOT);</span>
+<span class="nc bnc" id="L294" title="All 4 branches missed.">			if (text.equals(&quot;y&quot;) || text.equals(&quot;yes&quot;)) {</span>
+<span class="nc" id="L295">				return true;</span>
+			}
+<span class="nc bnc" id="L297" title="All 4 branches missed.">			if (text.equals(&quot;n&quot;) || text.equals(&quot;no&quot;)) {</span>
+<span class="nc" id="L298">				return false;</span>
+			}
+<span class="nc" id="L300">			System.out.println(&quot;Please answer y or n.&quot;);</span>
+<span class="nc" id="L301">		}</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

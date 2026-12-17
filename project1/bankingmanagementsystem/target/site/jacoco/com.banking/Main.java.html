@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Main.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BankingProject</a> &gt; <a href="index.source.html" class="el_package">com.banking</a> &gt; <span class="el_source">Main.java</span></div><h1>Main.java</h1><pre class="source lang-java linenums">package com.banking;
+
+import java.math.BigDecimal;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Map;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.banking.exception.InsufficientBalanceException;
+import com.banking.exception.InvalidAccountException;
+import com.banking.model.Account;
+import com.banking.model.Customer;
+import com.banking.model.SavingsAccount;
+import com.banking.model.Transaction;
+import com.banking.operations.BankingOperations;
+import com.banking.utility.InputUtility;
+
+// Entry point. Shows the menu, reads VALIDATED input and calls BankingOperations.
+// BankingOperations already logs every success and failure, so here we only show friendly messages.
+<span class="nc" id="L22">public class Main {</span>
+
+<span class="nc" id="L24">	private static final Logger logger = LoggerFactory.getLogger(Main.class);</span>
+
+	public static void main(String[] args) {
+<span class="nc" id="L27">		logger.info(&quot;Banking application started&quot;);</span>
+
+		// The variable type is the interface, the object is the implementation.
+<span class="nc" id="L30">		BankOperations bank = new BankingOperations();</span>
+<span class="nc" id="L31">		boolean running = true;</span>
+
+<span class="nc bnc" id="L33" title="All 2 branches missed.">		while (running) {</span>
+<span class="nc" id="L34">			printMenu();</span>
+<span class="nc" id="L35">			int choice = InputUtility.readInt(&quot;Enter your choice: &quot;);</span>
+
+			// One try/catch around the whole switch means one failed action never ends the
+			// program.
+			try {
+<span class="nc bnc" id="L40" title="All 10 branches missed.">				switch (choice) {</span>
+				case 1:
+<span class="nc" id="L42">					String name = InputUtility.readName(&quot;Customer name: &quot;);</span>
+<span class="nc" id="L43">					String email = InputUtility.readEmail(&quot;Email: &quot;);</span>
+<span class="nc" id="L44">					String phone = InputUtility.readPhone(&quot;Phone (10-14 digits): &quot;);</span>
+<span class="nc" id="L45">					Customer created = bank.createCustomer(name, email, phone);</span>
+<span class="nc" id="L46">					System.out.println(&quot;Customer created. Your customer ID is &quot; + created.getCustomerId());</span>
+<span class="nc" id="L47">					break;</span>
+
+				case 2:
+<span class="nc" id="L50">					int customerId = InputUtility.readCustomerId(&quot;Customer ID: &quot;);</span>
+<span class="nc" id="L51">					String accountType = InputUtility.readAccountType(&quot;Account type (Savings/Current): &quot;);</span>
+
+					// A Savings account must open with at least the savings minimum ($5.00).
+					// A Current account can open with 0.
+					BigDecimal openingDeposit;
+<span class="nc bnc" id="L56" title="All 2 branches missed.">					if (accountType.equals(&quot;Savings&quot;)) {</span>
+<span class="nc" id="L57">						openingDeposit = InputUtility.readOpeningDeposit(</span>
+								&quot;Opening deposit (minimum $&quot; + SavingsAccount.MINIMUM_BALANCE + &quot;): &quot;,
+								SavingsAccount.MINIMUM_BALANCE);
+					} else {
+<span class="nc" id="L61">						openingDeposit = InputUtility.readOpeningDeposit(&quot;Opening deposit (0 or more): &quot;,</span>
+								BigDecimal.ZERO);
+					}
+
+<span class="nc" id="L65">					Account account = bank.createAccount(customerId, accountType, openingDeposit);</span>
+<span class="nc" id="L66">					System.out.println(&quot;Account created. Account number: &quot; + account.getAccountNumber());</span>
+<span class="nc" id="L67">					break;</span>
+
+				case 3:
+<span class="nc" id="L70">					int id = InputUtility.readCustomerId(&quot;Customer ID: &quot;);</span>
+<span class="nc" id="L71">					System.out.println(bank.getCustomer(id));</span>
+<span class="nc" id="L72">					break;</span>
+
+				case 4:
+<span class="nc" id="L75">					long depAcc = InputUtility.readAccountNumber(&quot;Account number: &quot;);</span>
+<span class="nc" id="L76">					BigDecimal depAmt = InputUtility.readAmount(&quot;Deposit amount: &quot;);</span>
+<span class="nc" id="L77">					bank.deposit(depAcc, depAmt);</span>
+<span class="nc" id="L78">					System.out.println(&quot;Deposit successful.&quot;);</span>
+<span class="nc" id="L79">					break;</span>
+
+				case 5:
+<span class="nc" id="L82">					long wdAcc = InputUtility.readAccountNumber(&quot;Account number: &quot;);</span>
+<span class="nc" id="L83">					BigDecimal wdAmt = InputUtility.readAmount(&quot;Withdrawal amount: &quot;);</span>
+<span class="nc" id="L84">					bank.withdraw(wdAcc, wdAmt);</span>
+<span class="nc" id="L85">					System.out.println(&quot;Withdrawal successful.&quot;);</span>
+<span class="nc" id="L86">					break;</span>
+
+				case 6:
+					// Prints the full account details, which includes the current balance.
+<span class="nc" id="L90">					long balAcc = InputUtility.readAccountNumber(&quot;Account number: &quot;);</span>
+<span class="nc" id="L91">					System.out.println(bank.getAccount(balAcc));</span>
+<span class="nc" id="L92">					break;</span>
+
+				case 7:
+<span class="nc" id="L95">					long from = InputUtility.readAccountNumber(&quot;Sender account number: &quot;);</span>
+<span class="nc" id="L96">					long to = InputUtility.readAccountNumber(&quot;Receiver account number: &quot;);</span>
+<span class="nc" id="L97">					BigDecimal amount = InputUtility.readAmount(&quot;Transfer amount: &quot;);</span>
+<span class="nc" id="L98">					bank.transfer(from, to, amount);</span>
+<span class="nc" id="L99">					System.out.println(&quot;Transfer successful.&quot;);</span>
+<span class="nc" id="L100">					break;</span>
+
+				case 8:
+<span class="nc" id="L103">					long histAcc = InputUtility.readAccountNumber(&quot;Account number: &quot;);</span>
+<span class="nc" id="L104">					showHistory(bank, histAcc);</span>
+<span class="nc" id="L105">					break;</span>
+
+				case 9:
+<span class="nc" id="L108">					running = false;</span>
+<span class="nc" id="L109">					System.out.println(&quot;Thank you for using the Banking Management System.&quot;);</span>
+<span class="nc" id="L110">					break;</span>
+
+				default:
+					// Validation rule 11: a wrong menu number shows a message and loops again.
+<span class="nc" id="L114">					logger.warn(&quot;Invalid menu choice entered: {}&quot;, choice);</span>
+<span class="nc" id="L115">					System.out.println(&quot;Invalid choice. Please enter a number from 1 to 9.&quot;);</span>
+				}
+
+<span class="nc" id="L118">			} catch (InvalidAccountException | InsufficientBalanceException | IllegalArgumentException e) {</span>
+				// Expected business problems: show the message to the user.
+<span class="nc" id="L120">				System.out.println(&quot;Error: &quot; + e.getMessage());</span>
+<span class="nc" id="L121">			} catch (SQLException e) {</span>
+				// Already logged in detail by BankingOperations. The user gets a short message.
+<span class="nc" id="L123">				System.out.println(&quot;A database error occurred. Please try again or contact support.&quot;);</span>
+<span class="nc" id="L124">			}</span>
+<span class="nc" id="L125">		}</span>
+<span class="nc" id="L126">		logger.info(&quot;Banking application closed&quot;);</span>
+<span class="nc" id="L127">	}</span>
+
+	// Shows the history (optionally filtered) and a summary calculated with
+	// streams.
+	private static void showHistory(BankOperations bank, long accountNumber)
+			throws InvalidAccountException, SQLException {
+<span class="nc" id="L133">		List&lt;Transaction&gt; history = bank.getTransactionHistory(accountNumber);</span>
+<span class="nc bnc" id="L134" title="All 2 branches missed.">		if (history.isEmpty()) {</span>
+<span class="nc" id="L135">			System.out.println(&quot;No transactions found for this account.&quot;);</span>
+<span class="nc" id="L136">			return;</span>
+		}
+
+		// An empty filter means &quot;show everything&quot;. Otherwise the lambda in filterByType
+		// keeps matching rows.
+<span class="nc" id="L141">		String filter = InputUtility</span>
+<span class="nc" id="L142">				.readTransactionFilter(&quot;Filter by type (DEPOSIT / WITHDRAWAL / TRANSFER) or press Enter for all: &quot;);</span>
+<span class="nc bnc" id="L143" title="All 2 branches missed.">		List&lt;Transaction&gt; shown = filter.isEmpty() ? history : bank.filterByType(history, filter);</span>
+
+<span class="nc bnc" id="L145" title="All 2 branches missed.">		if (shown.isEmpty()) {</span>
+<span class="nc" id="L146">			System.out.println(&quot;No &quot; + filter + &quot; transactions found for this account.&quot;);</span>
+<span class="nc" id="L147">			return;</span>
+		}
+<span class="nc" id="L149">		shown.forEach(System.out::println); // method reference: prints each transaction</span>
+
+<span class="nc" id="L151">		System.out.println(&quot;---- Summary by type ----&quot;);</span>
+<span class="nc" id="L152">		Map&lt;String, BigDecimal&gt; summary = bank.summarizeByType(shown);</span>
+<span class="nc" id="L153">		summary.forEach((txType, total) -&gt; System.out.println(txType + &quot;: &quot; + total)); // lambda</span>
+<span class="nc" id="L154">	}</span>
+
+	private static void printMenu() {
+<span class="nc" id="L157">		System.out.println(&quot;\n====================================&quot;);</span>
+<span class="nc" id="L158">		System.out.println(&quot;       BANKING MANAGEMENT SYSTEM&quot;);</span>
+<span class="nc" id="L159">		System.out.println(&quot;====================================\n&quot;);</span>
+<span class="nc" id="L160">		System.out.println(&quot;1. Create Customer&quot;);</span>
+<span class="nc" id="L161">		System.out.println(&quot;2. Create Bank Account&quot;);</span>
+<span class="nc" id="L162">		System.out.println(&quot;3. View Customer Details&quot;);</span>
+<span class="nc" id="L163">		System.out.println(&quot;4. Deposit Money&quot;);</span>
+<span class="nc" id="L164">		System.out.println(&quot;5. Withdraw Money&quot;);</span>
+<span class="nc" id="L165">		System.out.println(&quot;6. Check Account Balance&quot;);</span>
+<span class="nc" id="L166">		System.out.println(&quot;7. Transfer Money&quot;);</span>
+<span class="nc" id="L167">		System.out.println(&quot;8. View Transaction History&quot;);</span>
+<span class="nc" id="L168">		System.out.println(&quot;9. Exit\n&quot;);</span>
+<span class="nc" id="L169">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

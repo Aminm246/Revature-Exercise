@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Account.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BankingProject</a> &gt; <a href="index.source.html" class="el_package">com.banking.model</a> &gt; <span class="el_source">Account.java</span></div><h1>Account.java</h1><pre class="source lang-java linenums">package com.banking.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import com.banking.exception.InsufficientBalanceException;
+
+// Base class for every account. It is abstract because a bank only holds Savings or Current accounts.
+// Methods that read or change the balance are &quot;synchronized&quot;: only one thread at a time can run them
+// on the same Account object, so simultaneous deposits and withdrawals cannot lose or double-spend money.
+public abstract class Account {
+	private long accountNumber;
+	private int customerId;
+	private String accountType;
+	private BigDecimal balance; // BigDecimal avoids the rounding errors that double has with money
+	private LocalDate createdDate;
+
+	// Constructor 2: loads an EXISTING account (balance and date already known).
+<span class="fc" id="L19">	public Account(long accountNumber, int customerId, String accountType, BigDecimal balance, LocalDate createdDate) {</span>
+<span class="fc" id="L20">		this.accountNumber = accountNumber;</span>
+<span class="fc" id="L21">		this.customerId = customerId;</span>
+<span class="fc" id="L22">		this.accountType = accountType;</span>
+<span class="fc" id="L23">		this.balance = balance;</span>
+<span class="fc" id="L24">		this.createdDate = createdDate;</span>
+<span class="fc" id="L25">	}</span>
+
+	// Constructor 1: opens a NEW account with a zero balance and today's date.
+	// It calls the longer constructor above with those default values.
+	public Account(long accountNumber, int customerId, String accountType) {
+<span class="fc" id="L30">		this(accountNumber, customerId, accountType, BigDecimal.ZERO, LocalDate.now());</span>
+<span class="fc" id="L31">	}</span>
+
+	// Validation rule 4: a deposit must be greater than zero.
+	// synchronized = the read-add-write of the balance happens as one uninterrupted
+	// step.
+	public synchronized void deposit(BigDecimal amount) {
+<span class="fc bfc" id="L37" title="All 2 branches covered.">		if (amount.compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="fc" id="L38">			throw new IllegalArgumentException(&quot;Deposit must be greater than zero.&quot;);</span>
+		}
+		// BigDecimal never changes itself, so we store the NEW value back into balance.
+<span class="fc" id="L41">		this.balance = balance.add(amount);</span>
+<span class="fc" id="L42">	}</span>
+
+	// Validation rules 5 and 6: amount must be above zero and cannot exceed the
+	// balance.
+	// synchronized is essential: &quot;check the balance, then subtract&quot; must not be
+	// interrupted,
+	// or two threads could both pass the check and overdraw the account.
+	// SavingsAccount overrides this method to add its own rule.
+	public synchronized void withdraw(BigDecimal amount) throws InsufficientBalanceException {
+<span class="fc bfc" id="L51" title="All 2 branches covered.">		if (amount.compareTo(BigDecimal.ZERO) &lt;= 0) {</span>
+<span class="fc" id="L52">			throw new IllegalArgumentException(&quot;Withdrawal must be greater than zero.&quot;);</span>
+		}
+<span class="fc bfc" id="L54" title="All 2 branches covered.">		if (amount.compareTo(balance) &gt; 0) {</span>
+<span class="fc" id="L55">			throw new InsufficientBalanceException(</span>
+					&quot;Withdrawal cannot be more than the balance. Your balance is: &quot; + balance);
+		}
+<span class="fc" id="L58">		this.balance = balance.subtract(amount);</span>
+<span class="fc" id="L59">	}</span>
+
+	@Override
+	public synchronized String toString() {
+<span class="nc" id="L63">		return &quot;Account Number: &quot; + accountNumber + &quot;\n&quot; + &quot;Customer Id: &quot; + customerId + &quot;\n&quot; + &quot;Account Type: &quot;</span>
+				+ accountType + &quot;\n&quot; + &quot;Balance: &quot; + balance + &quot;\n&quot; + &quot;Created Date: &quot; + createdDate;
+	}
+
+	// Getters only. There is no setBalance, so the balance can only change through
+	// deposit and withdraw.
+	public long getAccountNumber() {
+<span class="fc" id="L70">		return accountNumber;</span>
+	}
+
+	public int getCustomerId() {
+<span class="fc" id="L74">		return customerId;</span>
+	}
+
+	public String getAccountType() {
+<span class="fc" id="L78">		return accountType;</span>
+	}
+
+	public LocalDate getCreatedDate() {
+<span class="fc" id="L82">		return createdDate;</span>
+	}
+
+	// synchronized so a thread always sees the latest balance, never a stale copy.
+	public synchronized BigDecimal getBalance() {
+<span class="fc" id="L87">		return balance;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

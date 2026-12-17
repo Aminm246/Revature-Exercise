@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SavingsAccount.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BankingProject</a> &gt; <a href="index.source.html" class="el_package">com.banking.model</a> &gt; <span class="el_source">SavingsAccount.java</span></div><h1>SavingsAccount.java</h1><pre class="source lang-java linenums">package com.banking.model;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+import com.banking.exception.InsufficientBalanceException;
+
+public class SavingsAccount extends Account {
+
+	// Savings rule: at least $5 must always stay in the account, and a new account
+	// must open with at least $5.
+	// &quot;static final&quot; means one shared value that never changes (a constant).
+	// It is public so BankingOperations can check the opening deposit against the
+	// same value.
+<span class="fc" id="L15">	public static final BigDecimal MINIMUM_BALANCE = new BigDecimal(&quot;5.00&quot;);</span>
+
+	// Opens a NEW savings account (balance starts at zero).
+	public SavingsAccount(long accountNumber, int customerId) {
+<span class="fc" id="L19">		super(accountNumber, customerId, &quot;Savings&quot;);</span>
+<span class="fc" id="L20">	}</span>
+
+	// Loads an EXISTING savings account from the database.
+	public SavingsAccount(long accountNumber, int customerId, BigDecimal balance, LocalDate createdDate) {
+<span class="fc" id="L24">		super(accountNumber, customerId, &quot;Savings&quot;, balance, createdDate);</span>
+<span class="fc" id="L25">	}</span>
+
+	// Method overriding: same method as Account.withdraw, with an extra
+	// savings-only rule.
+	// synchronized: the minimum-balance check and the deduction must happen as one
+	// step.
+	// A thread can safely re-enter a synchronized method of the same object, so
+	// calling
+	// super.withdraw (also synchronized) from here does not cause a deadlock.
+	@Override
+	public synchronized void withdraw(BigDecimal amount) throws InsufficientBalanceException {
+		// What would be left after this withdrawal?
+<span class="fc" id="L37">		BigDecimal remaining = getBalance().subtract(amount);</span>
+
+		// compareTo gives a negative number when remaining &lt; MINIMUM_BALANCE.
+<span class="fc bfc" id="L40" title="All 2 branches covered.">		if (remaining.compareTo(MINIMUM_BALANCE) &lt; 0) {</span>
+<span class="fc" id="L41">			throw new InsufficientBalanceException(&quot;A savings account must keep a minimum balance of $&quot;</span>
+<span class="fc" id="L42">					+ MINIMUM_BALANCE + &quot;. Current balance: $&quot; + getBalance());</span>
+		}
+
+		// The savings rule passed, so Account.withdraw does the normal checks and
+		// deducts the money.
+<span class="fc" id="L47">		super.withdraw(amount);</span>
+<span class="fc" id="L48">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
