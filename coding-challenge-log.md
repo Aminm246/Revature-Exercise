@@ -13,3 +13,4 @@
 | 7 | Plus Minus | Easy | 2026-12-15 | Java | HackerRank |
 | 8 | Mini-Max Sum | Easy | 2026-12-16 | Java | HackerRank |
 | 9 | Time Conversion | Easy | 2026-12-17 | Java | HackerRank |
+| 10 | Grading Students | Easy | 2026-12-18 | Java | HackerRank |
