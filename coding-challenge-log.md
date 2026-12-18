@@ -12,3 +12,4 @@
 | 6 | Birthday Cake Candles | Easy | 2026-12-14 | Java | HackerRank |
 | 7 | Plus Minus | Easy | 2026-12-15 | Java | HackerRank |
 | 8 | Mini-Max Sum | Easy | 2026-12-16 | Java | HackerRank |
+| 9 | Time Conversion | Easy | 2026-12-17 | Java | HackerRank |
