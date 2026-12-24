@@ -14,4 +14,7 @@
 | 8 | Mini-Max Sum | Easy | 2026-12-16 | Java | HackerRank |
 | 9 | Time Conversion | Easy | 2026-12-17 | Java | HackerRank |
 | 10 | Grading Students | Easy | 2026-12-18 | Java | HackerRank |
-| 11 | Grading Students | Easy | 2026-12-21 | Java | HackerRank |
+| 11 | Number Line Jumps | Easy | 2026-12-21 | Java | HackerRank |
+| 12 | Apple and Orange | Easy | 2026-12-22 | Java | HackerRank |
+| 13 | Breaking the Records | Easy | 2026-12-23 | Java | HackerRank |
+| 14 | Subarray Division 1 | Easy | 2026-12-24 | Java | HackerRank |
