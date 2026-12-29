@@ -18,3 +18,5 @@
 | 12 | Apple and Orange | Easy | 2026-12-22 | Java | HackerRank |
 | 13 | Breaking the Records | Easy | 2026-12-23 | Java | HackerRank |
 | 14 | Subarray Division 1 | Easy | 2026-12-24 | Java | HackerRank |
+| 15 | Divisible Sum Pairs | Easy | 2026-12-28 | Java | HackerRank |
+| 16 | Migratory Birds | Easy | 2026-12-29 | Java | HackerRank |
