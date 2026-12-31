@@ -21,3 +21,4 @@
 | 15 | Divisible Sum Pairs | Easy | 2026-12-28 | Java | HackerRank |
 | 16 | Migratory Birds | Easy | 2026-12-29 | Java | HackerRank |
 | 17 | Day of the Programmer | Easy | 2026-12-30 | Java | HackerRank |
+| 18 | Bon Appetit | Easy | 2026-12-31 | Java | HackerRank |
